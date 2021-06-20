@@ -102,4 +102,4 @@ Make a private repository in Github and follow the project structure needed for 
 
 That's it.
 
-Private packages is a work in progress and it you will be able to select branch later.
+Private packages is a work in progress and you will be able to select branch later.
