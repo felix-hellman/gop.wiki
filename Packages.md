@@ -1,9 +1,6 @@
 # Packages
 
-## Creating a new package
-
-### Structure
-
+## Structure
 Gop requires you to follow a specific structure, mostly due to gd script being very path dependent
 ```yaml
 manifets.yaml
@@ -23,7 +20,65 @@ project:
   - path: https://gop.shrimpray.com
 ```
 
-## Publishing a package
+## Installing Packages
+
+### Public Packages - Quickstart Guide
+
+Installing public packages is quite easy
+
+```bash
+gop init
+gop add --dependency=felix-hellman/awesome --version=0.0.1
+gop install
+```
+
+### Updating Public Packages
+To check for and install new versions of your current dependencies, you can do the following
+```bash
+gop update  
+gop install
+```
+
+### Private Packages
+Private packages does not support versions but works as long as your package follow the same structure as for public packages
+
+Here is an example of how to specify that a dependency is private and should be downloaded via Github 
+```yaml
+project:
+  dependencies:
+  - name: author/package-name
+    access: "private"
+```
+You also need to be logged in with additional scope in order to get access to the private repository
+
+```bash
+gop login --repo
+```
+
+Install works as usual
+
+```bash
+gop install
+```
+
+
+### Mixing and matching
+Gop allows you to use a mixture of private and public dependencies
+
+Both Private and Public dependencies can have their own dependencies that will be automatically installed during the install phase
+
+### Version Missmatch
+Gop does not allow the same package of different versions
+
+I.e. Gop will not complete install if you depend on dependencies A,B:
+* A depends on C (Version 1.0.0)
+* B depends on C (Version 0.8.0)
+
+Everything will be fine however if if you depend on dependencies A,B:
+* A depends on C (Version 1.0.0)
+* B depends on C (Version 1.0.0)
+
+## Publishing packages
 
 ### Public Package - Quickstart Guide
 
@@ -43,5 +98,6 @@ gop package --key-file=./private-key.pem
 
 *Private Github Packages Does not Support Versioning*
 
-Make a private repository in Github and follow the project structure needed for gop to work
+Make a private repository in Github and follow the project structure needed for gop to work, your code need to be in the main branch as the github default specifies. I.e. Not Master.
+
 That's it.
