@@ -101,3 +101,5 @@ gop package --key-file=./private-key.pem
 Make a private repository in Github and follow the project structure needed for gop to work, your code need to be in the main branch as the github default specifies. I.e. Not Master.
 
 That's it.
+
+Private packages is a work in progress and it you will be able to select branch later.
